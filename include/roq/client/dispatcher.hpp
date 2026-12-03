@@ -2,6 +2,10 @@
 
 #pragma once
 
+#include "roq/compat.hpp"
+
+#include <string_view>
+
 #include "roq/api.hpp"
 
 #include "roq/trace_info.hpp"
@@ -33,43 +37,43 @@ struct ROQ_PUBLIC Dispatcher {
   virtual void operator()(LegsUpdate const &) = 0;
 
   //! Dynamic market data subscription
-  virtual void send(Subscribe const &, uint8_t source) = 0;
+  virtual void operator()(Subscribe const &, uint8_t source) = 0;
 
-  //! Send a request to create a new order
-  virtual void send(CreateOrder const &, uint8_t source, bool is_last = true) = 0;
+  //! Place a new order
+  virtual void operator()(CreateOrder const &, uint8_t source, Batch = {}) = 0;
 
-  //! Send a request to modify an existing order
-  virtual void send(ModifyOrder const &, uint8_t source, bool is_last = true) = 0;
+  //! Modify an existing order
+  virtual void operator()(ModifyOrder const &, uint8_t source, Batch = {}) = 0;
 
-  //! Send a request to cancel an existing order
-  virtual void send(CancelOrder const &, uint8_t source, bool is_last = true) = 0;
+  //! Cancel an existing order
+  virtual void operator()(CancelOrder const &, uint8_t source, Batch = {}) = 0;
 
-  //! Send a request to cancel all orders
-  virtual void send(CancelAllOrders const &, uint8_t source) = 0;
+  //! Cancel all orders
+  virtual void operator()(CancelAllOrders const &, uint8_t source) = 0;
 
-  //! Send a request to update custom metrics
-  virtual void send(CustomMetrics const &, uint8_t source) = 0;
+  //! Update custom metrics
+  virtual void operator()(CustomMetrics const &, uint8_t source) = 0;
 
-  //! Send a request to update custom matrix
-  virtual void send(CustomMatrix const &, uint8_t source) = 0;
+  //! Update custom matrix
+  virtual void operator()(CustomMatrix const &, uint8_t source) = 0;
 
-  //! Send a request to update a portfolio (position manager, only)  !!! EXPERIMENTAL !!!
-  virtual void send(Portfolio const &, uint8_t source) = 0;
+  //! Update a portfolio (position manager, only)  !!! EXPERIMENTAL !!!
+  virtual void operator()(Portfolio const &, uint8_t source) = 0;
 
-  //! Send a request to update risk limits (risk manager, only)  !!! EXPERIMENTAL !!!
-  virtual void send(RiskLimits const &, uint8_t source) = 0;
+  //! Update risk limits (risk manager, only)  !!! EXPERIMENTAL !!!
+  virtual void operator()(RiskLimits const &, uint8_t source) = 0;
 
-  //! Broadcast request to cancel all orders (returns number of *failed* requests)
-  virtual uint8_t broadcast(CancelAllOrders const &) = 0;
+  //! Cancel all orders (broadcast, returns number of *failed* requests)
+  virtual uint8_t operator()(CancelAllOrders const &) = 0;
 
-  //! Send a request to update quotes
-  virtual void send(MassQuote const &, uint8_t source) = 0;
+  //! Update quotes
+  virtual void operator()(MassQuote const &, uint8_t source) = 0;
 
-  //! Send a request to cancel quotes
-  virtual void send(CancelQuotes const &, uint8_t source) = 0;
+  //! Cancel quotes
+  virtual void operator()(CancelQuotes const &, uint8_t source) = 0;
 
   //! Useful to communicate between threads
-  virtual void enqueue(CustomMessage const &) = 0;
+  virtual void operator()(CustomMessage const &) = 0;
 
   //! Make it possible to populate origin_create_time and receive_time for external events
   template <typename Callback>

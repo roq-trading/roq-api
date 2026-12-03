@@ -16,23 +16,24 @@ namespace roq {
 
 //! Enumeration of support type flags
 enum class SupportType : uint64_t {
-  REFERENCE_DATA = 0x1,    //!< Reference data
-  MARKET_STATUS = 0x2,     //!< Market status
-  TOP_OF_BOOK = 0x4,       //!< Top of book
-  MARKET_BY_PRICE = 0x8,   //!< Market by price
-  MARKET_BY_ORDER = 0x10,  //!< Market by order
-  TRADE_SUMMARY = 0x20,    //!< Trade summary
-  STATISTICS = 0x40,       //!< Statistics
-  TIME_SERIES = 0x80,      //!< Time-series
-  CREATE_ORDER = 0x10000,  //!< Create order
-  MODIFY_ORDER = 0x20000,  //!< Modify order
-  CANCEL_ORDER = 0x40000,  //!< Cancel order
-  ORDER_ACK = 0x80000,     //!< Order ack
-  ORDER = 0x100000,        //!< Order
-  ORDER_STATE = 0x800000,  //!< Order
-  TRADE = 0x200000,        //!< Trade
-  POSITION = 0x400000,     //!< Position
-  FUNDS = 0x10000000,      //!< Funds
+  REFERENCE_DATA = 0x1,     //!< Reference data
+  MARKET_STATUS = 0x2,      //!< Market status
+  TOP_OF_BOOK = 0x4,        //!< Top of book
+  MARKET_BY_PRICE = 0x8,    //!< Market by price
+  MARKET_BY_ORDER = 0x10,   //!< Market by order
+  TRADE_SUMMARY = 0x20,     //!< Trade summary
+  STATISTICS = 0x40,        //!< Statistics
+  TIME_SERIES = 0x80,       //!< Time-series
+  CREATE_ORDER = 0x10000,   //!< Create order
+  MODIFY_ORDER = 0x20000,   //!< Modify order
+  CANCEL_ORDER = 0x40000,   //!< Cancel order
+  ORDER_ACK = 0x80000,      //!< Order ack
+  ORDER = 0x100000,         //!< Order
+  ORDER_STATE = 0x800000,   //!< Order
+  TRADE = 0x200000,         //!< Trade
+  POSITION = 0x400000,      //!< Position
+  FUNDS = 0x10000000,       //!< Funds
+  BATCH_ORDER = 0x1000000,  //!< Batch order
 };
 
 }  // namespace roq

@@ -76,6 +76,7 @@
 
 // control (autogen)
 
+#include "roq/batch.hpp"
 #include "roq/connected.hpp"
 #include "roq/control.hpp"
 #include "roq/control_ack.hpp"

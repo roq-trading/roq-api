@@ -4,6 +4,10 @@ All notable changes will be documented in this file.
 
 ## Head
 
+### Added
+
+* Support batch orders (#668)
+
 ### Changed
 
 * Renamed `ConnectionStatus.AUTHENTICATING` (from `LOGIN_SENT`)

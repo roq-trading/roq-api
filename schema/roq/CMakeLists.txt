@@ -5,6 +5,7 @@ set(SCHEMA_ROQ
     action.json
     add_routes.json
     bar.json
+    batch.json
     batch_begin.json
     batch_end.json
     buffer_capacity.json

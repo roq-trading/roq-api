@@ -4,6 +4,8 @@ All notable changes will be documented in this file.
 
 ## Head
 
+## 1.2.1 &ndash; 2026-12-10
+
 ### Added
 
 * Support batch orders (#668)

@@ -147,7 +147,7 @@
 
 // version
 
-#define ROQ_VERSION "1.2.0"
+#define ROQ_VERSION "1.2.1"
 
 namespace roq {
 
